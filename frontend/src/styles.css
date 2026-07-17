@@ -1,0 +1,41 @@
+/* ---------------------------------------------------------------------------
+   Systeme de design — Assistant base de connaissances Meridian
+   Direction : outil interne, sobre et institutionnel. La provenance des reponses
+   (les SOURCES) est l'element signature, traite comme des notes de bas de page.
+   --------------------------------------------------------------------------- */
+:root {
+  --ink:        #16202e;   /* texte principal, encre profonde */
+  --muted:      #5b6675;   /* texte secondaire */
+  --faint:      #8a94a3;   /* legendes */
+  --surface:    #eef1f5;   /* fond de page */
+  --card:       #ffffff;   /* surfaces */
+  --line:       #e2e6ec;   /* filets */
+  --accent:     #2f6f6a;   /* teal — interaction (envoyer, focus) */
+  --accent-ink: #245853;
+  --source:     #b45309;   /* ambre — marqueurs de reference (signature) */
+  --source-bg:  #fdf6ec;
+
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(22, 32, 46, .06), 0 8px 24px rgba(22, 32, 46, .06);
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+#app { height: 100%; }
+
+button { font-family: inherit; cursor: pointer; }
+textarea { font-family: inherit; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
