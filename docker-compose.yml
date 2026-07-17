@@ -1,0 +1,23 @@
+# Lance toute l'application en une commande : docker compose up --build
+# - backend  : API FastAPI (RAG du Projet 1) sur le port 8000
+# - frontend : app Vue servie par nginx sur http://localhost:8080
+#
+# Pour utiliser un vrai LLM local, decommenter les variables Ollama ci-dessous
+# (necessite un Ollama accessible depuis le conteneur).
+
+services:
+  backend:
+    build: ./backend
+    environment:
+      - RAG_EMBEDDING=tfidf      # ou "ollama" / "sentence-transformers"
+      - RAG_LLM=extractive       # ou "ollama"
+      # - RAG_OLLAMA_MODEL=mistral
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
