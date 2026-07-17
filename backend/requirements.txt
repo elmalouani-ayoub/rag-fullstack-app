@@ -1,0 +1,7 @@
+fastapi>=0.110
+uvicorn[standard]>=0.27
+pydantic>=2.6
+# --- coeur RAG (Projet 1) ---
+numpy>=1.24
+scikit-learn>=1.3
+# requests>=2.31   # uniquement si RAG_LLM=ollama ou RAG_EMBEDDING=ollama
